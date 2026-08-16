@@ -1,0 +1,14 @@
+# claude-notify — nothing runtime lives in the repo; user data is in the OS data dir.
+*.log
+*.tmp
+*.tmp.*
+*.stackdump
+.DS_Store
+Thumbs.db
+
+# Claude Code local project settings (not part of the plugin)
+.claude/
+
+# Local test scratch (tests write to the OS temp dir, but just in case)
+/tmp/
+cn-tests-*/

@@ -1,0 +1,22 @@
+# Keep line endings correct across platforms.
+# Default: normalize text, check out LF (safe for the shell-first codebase).
+* text=auto eol=lf
+
+# POSIX shell scripts + extensionless launchers MUST be LF (shebang / Git Bash / Unix).
+*.sh        text eol=lf
+bin/notify         text eol=lf
+bin/claude-notify  text eol=lf
+
+# Windows batch MUST be CRLF for cmd.exe.
+*.cmd       text eol=crlf
+
+# PowerShell / VBScript tolerate either; keep them LF for consistency.
+*.ps1       text eol=lf
+*.vbs       text eol=lf
+
+# Docs/config.
+*.md        text eol=lf
+*.json      text eol=lf
+
+# Audio is binary — never apply EOL conversion.
+*.wav       binary

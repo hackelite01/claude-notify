@@ -1,0 +1,13 @@
+{
+  "name": "claude-notify",
+  "displayName": "Claude Notify",
+  "description": "Plays a short sound (and optional desktop notification) when Claude Code finishes a task or needs your input or permission. Cross-platform, zero extra dependencies, no PowerShell required.",
+  "version": "1.5.1",
+  "author": {
+    "name": "Mayank Rajput"
+  },
+  "homepage": "https://github.com/hackelite01/claude-notify",
+  "repository": "https://github.com/hackelite01/claude-notify",
+  "license": "MIT",
+  "keywords": ["notification", "audio", "sound", "hooks", "productivity", "accessibility"]
+}

@@ -1,0 +1,15 @@
+#!/bin/sh
+# claude-notify — CLI launcher.
+# On Windows (Git Bash) routes to the PowerShell CLI; elsewhere runs the sh CLI.
+
+if [ -n "${CLAUDE_PLUGIN_ROOT:-}" ] && [ -d "$CLAUDE_PLUGIN_ROOT/lib" ]; then
+    ROOT=$CLAUDE_PLUGIN_ROOT
+else
+    ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/.." 2>/dev/null && pwd)
+fi
+
+# One POSIX CLI for every platform (Git Bash provides `sh` on Windows), so the
+# CLI works even where PowerShell is locked down. A native PowerShell CLI is still
+# available at bin/claude-notify.ps1 / bin/claude-notify.cmd for PS-allowed setups.
+. "$ROOT/lib/sh/cli.sh"
+cn_main "$@"

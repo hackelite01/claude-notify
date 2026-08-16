@@ -1,0 +1,28 @@
+#!/bin/sh
+# claude-notify — hook entry point (invoked by Claude Code hooks).
+#
+# Usage: notify <event>
+#   event ∈ { task_complete, user_input_required, permission_required, error }
+#
+# This script returns immediately (exit 0) and runs the actual notification worker
+# detached, so it NEVER blocks Claude Code — even for a long custom song.
+# On Windows (Git Bash) it routes to the PowerShell worker; elsewhere to the sh worker.
+
+event=${1:-task_complete}
+
+# Resolve plugin root.
+if [ -n "${CLAUDE_PLUGIN_ROOT:-}" ] && [ -d "$CLAUDE_PLUGIN_ROOT/lib" ]; then
+    ROOT=$CLAUDE_PLUGIN_ROOT
+else
+    ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/.." 2>/dev/null && pwd)
+fi
+
+# One POSIX worker for every platform (Git Bash provides `sh` on Windows). The
+# worker picks a native audio backend per-OS and does NOT depend on PowerShell.
+if command -v nohup >/dev/null 2>&1; then
+    nohup sh "$ROOT/lib/sh/notify_worker.sh" "$event" >/dev/null 2>&1 &
+else
+    sh "$ROOT/lib/sh/notify_worker.sh" "$event" >/dev/null 2>&1 &
+fi
+
+exit 0

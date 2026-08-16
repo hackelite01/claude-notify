@@ -1,0 +1,19 @@
+{
+  "name": "claude-notify-marketplace",
+  "owner": {
+    "name": "Mayank Rajput"
+  },
+  "description": "Marketplace hosting the claude-notify audio-notification plugin.",
+  "plugins": [
+    {
+      "name": "claude-notify",
+      "source": "./",
+      "description": "Plays a short sound (and optional desktop notification) when Claude Code finishes a task or needs your input or permission. Cross-platform, zero extra dependencies, no PowerShell required.",
+      "version": "1.5.1",
+      "category": "productivity",
+      "tags": ["notification", "audio", "sound", "hooks", "accessibility"],
+      "author": { "name": "Mayank Rajput" },
+      "license": "MIT"
+    }
+  ]
+}
