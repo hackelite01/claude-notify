@@ -13,6 +13,54 @@ The log lives at `<data-dir>/logs/notify.log`. It records **event metadata only*
 
 ---
 
+## Windows: `/plugin marketplace add` fails with `EBUSY`
+
+```text
+Error: Failed to finalize marketplace cache. Please manually delete the directory
+at ...\.claude\plugins\marketplaces\... if it exists and try again.
+
+Technical details: EBUSY: resource busy or locked, rename ...
+```
+
+This is Claude Code's installer, not the plugin. It clones the repo to
+`.claude\plugins\marketplaces\hackelite01-claude-notify` and then renames that
+folder to `claude-notify-marketplace`; on Windows the rename fails if either path
+has an open handle — a shell sitting in the folder, an editor, antivirus, or
+Search indexer. It shows up mostly when re-adding or updating a marketplace that
+is already cached, so a first-time install rarely hits it.
+
+**The add often succeeded anyway** — the rename completes a moment after the
+error is reported. Check before deleting anything:
+
+```bash
+ls ~/.claude/plugins/marketplaces/          # is claude-notify-marketplace there?
+```
+
+If it is, **restart Claude Code** — the running session cached the old
+marketplace list, which is why `/plugin install` then says
+`Marketplace ... not found` — and run:
+
+```text
+/plugin install claude-notify@claude-notify-marketplace
+```
+
+If the folder is missing or the install still fails, clear and retry. First close
+any terminal or editor whose current directory is inside
+`.claude\plugins\marketplaces\`:
+
+```text
+/plugin marketplace remove claude-notify-marketplace
+/plugin marketplace add hackelite01/claude-notify
+```
+
+If `remove` won't run, delete
+`%USERPROFILE%\.claude\plugins\marketplaces\claude-notify-marketplace` and the
+leftover `hackelite01-claude-notify` folder by hand, then add again. Your config
+and custom sounds live outside the plugin folder and are untouched by any of
+this.
+
+---
+
 ## I hear nothing
 
 1. **Is it enabled and audible?**

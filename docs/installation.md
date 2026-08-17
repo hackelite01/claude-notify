@@ -26,6 +26,12 @@ To update later, after new commits are pushed:
 /plugin update claude-notify@claude-notify-marketplace
 ```
 
+On Windows, `marketplace add` / `marketplace update` can report
+`EBUSY: resource busy or locked` while Claude Code renames the cache folder. The
+operation has usually completed regardless — restart Claude Code and continue.
+See
+[troubleshooting](troubleshooting.md#windows-plugin-marketplace-add-fails-with-ebusy).
+
 ## Option B — Local marketplace (from a cloned copy)
 
 From the directory that contains the cloned `claude-notify` folder:

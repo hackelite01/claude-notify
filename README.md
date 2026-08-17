@@ -35,14 +35,36 @@ You:     yes
 
 ## Quick start
 
+One line, from any terminal (Windows, macOS, Linux):
+
+```bash
+claude plugin marketplace add hackelite01/claude-notify && claude plugin install claude-notify@claude-notify-marketplace
+```
+
+Then start Claude Code and confirm you hear a chime:
+
+```text
+/claude-notify:notify-test
+```
+
+<details>
+<summary>Prefer to do it inside Claude Code?</summary>
+
 ```text
 /plugin marketplace add hackelite01/claude-notify
 /plugin install claude-notify@claude-notify-marketplace
 /claude-notify:notify-test        # you should hear a chime
 ```
 
+</details>
+
 That's it — notifications are now active. Full details in
 [docs/installation.md](docs/installation.md).
+
+> **Windows:** if the `marketplace add` step reports
+> `EBUSY: resource busy or locked`, it usually succeeded anyway — restart Claude
+> Code and run the `install` step again. See
+> [troubleshooting](docs/troubleshooting.md#windows-plugin-marketplace-add-fails-with-ebusy).
 
 ---
 
